@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PropertyGallery } from "@/components/PropertyGallery";
-import { getListingById, listings } from "@/lib/properties";
+import { getListingById, getMapEmbedUrl, listings } from "@/lib/properties";
 
 type Props = { params: { id: string } };
 
@@ -52,6 +52,30 @@ export default function PropertyDetailPage({ params }: Props) {
               </h1>
               <p className="mt-6 text-base leading-relaxed text-foreground/75 sm:text-lg">{property.description}</p>
             </div>
+
+            {property.mapUrl ? (
+              <div className="overflow-hidden rounded-2xl border border-black/10 bg-background shadow-sm dark:border-white/10">
+                <div className="flex items-center justify-between gap-3 border-b border-black/10 px-5 py-4 dark:border-white/10">
+                  <h2 className="text-sm font-semibold tracking-tight">Map location</h2>
+                  <a
+                    href={property.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-medium text-emerald-700 hover:underline dark:text-emerald-400"
+                  >
+                    Open in Google Maps
+                  </a>
+                </div>
+                <iframe
+                  src={getMapEmbedUrl(property.mapUrl)}
+                  title={`Map of ${property.title}`}
+                  className="h-[280px] w-full sm:h-[360px]"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              </div>
+            ) : null}
           </div>
 
           <aside className="lg:sticky lg:top-24">

@@ -10,7 +10,14 @@ export type PropertyListing = {
   location: string;
   gallery: GalleryImage[];
   description: string;
+  mapUrl?: string;
 };
+
+export function getMapEmbedUrl(mapUrl: string): string {
+  const url = new URL(mapUrl);
+  url.searchParams.set("output", "embed");
+  return url.toString();
+}
 
 const placeholder = (id: string, alt: string): GalleryImage => ({
   src: `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1600&q=80`,
@@ -18,6 +25,32 @@ const placeholder = (id: string, alt: string): GalleryImage => ({
 });
 
 export const listings: PropertyListing[] = [
+  {
+    id: "jc-road-60x50-commercial",
+    title: "60×50 South-Facing Commercial Site — JC Road",
+    price: "₹65,000 per sqft (negotiable)",
+    location: "Opposite Shivaji Theatre, JC Road Cross, Bangalore",
+    mapUrl: "https://www.google.com/maps?q=12.963035,77.5841731&z=17&hl=en",
+    gallery: [
+      placeholder("photo-1486406146926-c627a92ad1ab", "Commercial site on JC Road, Bangalore"),
+      placeholder("photo-1449824913935-59a10b8d2000", "City commercial street frontage"),
+    ],
+    description:
+      "60×50 (3,000 sqft) south-facing commercial site opposite Shivaji Theatre on JC Road Cross, Bangalore. Fronts a 40-foot road. Listed for sale at ₹65,000 per sqft, negotiable.",
+  },
+  {
+    id: "vishweshwaraiah-layout-40x60-site",
+    title: "40×60 South-Facing Site — Vishweshwaraiah Layout",
+    price: "₹3.5 Cr",
+    location: "2nd Block, Vishweshwaraiah Layout, 60-foot road, Bangalore",
+    mapUrl: "https://www.google.com/maps?q=12.9351553,77.4721766&z=17&hl=en",
+    gallery: [
+      placeholder("photo-1560518883-ce09059eeffa", "Residential site in Vishweshwaraiah Layout"),
+      placeholder("photo-1600585154340-be6161a56a0c", "South-facing residential neighbourhood"),
+    ],
+    description:
+      "40×60 (2,400 sqft) site for sale in 2nd Block, Vishweshwaraiah Layout, Bangalore. South-facing road frontage on a 60-foot road. Direct owner. Listed at ₹3.5 Cr.",
+  },
   {
     id: "jayanagar-40x60-site",
     title: "40×60 West-Facing Site — Jayanagar",
